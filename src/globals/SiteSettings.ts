@@ -18,7 +18,7 @@ export const SiteSettings: GlobalConfig = {
           fields: [
             { name: 'phone', label: 'Телефон', type: 'text', defaultValue: '' },
             { name: 'email', label: 'E-mail', type: 'email' },
-            { name: 'whatsapp', label: 'WhatsApp', type: 'text' },
+            { name: 'whatsapp', label: 'MAX', type: 'text', defaultValue: '+7 (925) 396-81-79' },
             { name: 'telegram', label: 'Telegram-канал', type: 'text' },
             { name: 'address', label: 'Адрес офиса', type: 'text' },
             { name: 'workHours', label: 'Часы работы', type: 'text' },

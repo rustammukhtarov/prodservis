@@ -4,6 +4,8 @@ import * as migration_20261027_075905_notify_emails from './20261027_075905_noti
 import * as migration_20261101_060236_manual_exchange from './20261101_060236_manual_exchange';
 import * as migration_20261106_080218_segments_open from './20261106_080218_segments_open';
 
+import * as maxContact from './20261125_120000_max_contact';
+
 export const migrations = [
   {
     up: migration_20261015_122220_initial.up,
@@ -30,4 +32,5 @@ export const migrations = [
     down: migration_20261106_080218_segments_open.down,
     name: '20261106_080218_segments_open'
   },
+  { up: maxContact.up, down: maxContact.down, name: '20261125_120000_max_contact' },
 ];

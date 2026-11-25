@@ -64,7 +64,7 @@ export default async function InfoPage({ params }: Props) {
               [
                 ['Телефон', s.phone],
                 ['E-mail', s.email],
-                ['WhatsApp', s.whatsapp],
+                ['MAX', s.whatsapp],
                 ['Telegram', s.telegram],
                 ['Адрес', s.address],
                 ['Часы работы', s.workHours],
