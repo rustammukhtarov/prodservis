@@ -1,3 +1,4 @@
+import * as botanica from './20261223_210000_botanica';
 import * as migration_20261015_122220_initial from './20261015_122220_initial';
 import * as migration_20261027_062454_delivery_slots from './20261027_062454_delivery_slots';
 import * as migration_20261027_075905_notify_emails from './20261027_075905_notify_emails';
@@ -42,4 +43,5 @@ export const migrations = [
   { up: catalog.up, down: catalog.down, name: '20261223_160000_catalog' },
   { up: details.up, down: details.down, name: '20261223_190000_product_details' },
   { up: more.up, down: more.down, name: '20261223_200000_more_photos' },
+  { up: botanica.up, down: botanica.down, name: '20261223_210000_botanica' },
 ];
