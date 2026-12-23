@@ -11,8 +11,6 @@ import { getViewer } from './lib/viewer'
 
 export const dynamic = 'force-dynamic'
 
-const TILE_COLORS = ['#E6F6CF', '#FFF1D6', '#DDF3E4', '#F1EBE2', '#FCE4EC', '#F6EEDC', '#FFF6CC', '#EAF0F6']
-
 const SEGMENTS = [
   {
     title: 'Ресторанам, кафе, отелям',
@@ -77,9 +75,8 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="hero-card">
-          <p className="hero-slogan">Доставляем лучшее — каждый день!</p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/fruits.png" alt="" aria-hidden="true" width={200} height={200} />
+          <img src="/produce-0.jpg" alt="" aria-hidden="true" width={1400} height={935} />
         </div>
       </section>
 
@@ -119,14 +116,14 @@ export default async function HomePage() {
           <Link href="/catalog">Все товары</Link>
         </div>
         <div className="tiles">
-          {categories.map((c, i) => {
+          {categories.map((c) => {
             const img = c.image && typeof c.image === 'object' ? (c.image as Media) : null
             return (
               <Link
                 key={c.id}
                 href={`/catalog/${c.slug}`}
                 className="tile"
-                style={{ background: TILE_COLORS[i % TILE_COLORS.length] }}
+                style={{ background: 'var(--green-soft)' }}
               >
                 <span className="tile-title">{c.title}</span>
                 {img?.url && (

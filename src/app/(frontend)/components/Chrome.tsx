@@ -53,8 +53,10 @@ export async function Header({ viewer, query }: { viewer: Viewer; query?: string
       <header className="header">
         <div className="wrap header-in">
           <Link href="/" className="logo" aria-label="Продсервис — на главную">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Продсервис" width={147} height={48} />
+            <picture>
+              <source media="(max-width: 700px)" srcSet="/mark_transparent.svg" />
+              <img src="/full_transparent.svg" alt="Продсервис" width={232} height={69} />
+            </picture>
           </Link>
           <Link href="/catalog" className="btn btn-primary btn-catalog">
             <IconMenu /> Каталог
@@ -125,7 +127,8 @@ export function Footer({ viewer }: { viewer: Viewer }) {
     <footer className="footer">
       <div className="wrap footer-in">
         <div className="footer-col">
-          <strong className="footer-brand">Продсервис</strong>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="footer-brand" src="/full_inverse.svg" alt="Продсервис" width={220} height={65} />
           <span>Доставляем лучшее — каждый день!</span>
           {c?.phone && (
             <a className="footer-phone" href={telHref(c.phone)}>

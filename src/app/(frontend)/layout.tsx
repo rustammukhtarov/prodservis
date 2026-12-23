@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     'Поставки овощей, фруктов и бакалеи ресторанам, кафе, гостиницам и магазинам Москвы. Персональные цены, доставка на следующий день.',
 }
 
-export const viewport: Viewport = { themeColor: '#2F6E0E' }
+export const viewport: Viewport = { themeColor: '#005525' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
