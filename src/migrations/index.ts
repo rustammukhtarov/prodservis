@@ -10,6 +10,8 @@ import * as catalog from './20261223_160000_catalog';
 
 import * as details from './20261223_190000_product_details';
 
+import * as more from './20261223_200000_more_photos';
+
 export const migrations = [
   {
     up: migration_20261015_122220_initial.up,
@@ -39,4 +41,5 @@ export const migrations = [
   { up: maxContact.up, down: maxContact.down, name: '20261125_120000_max_contact' },
   { up: catalog.up, down: catalog.down, name: '20261223_160000_catalog' },
   { up: details.up, down: details.down, name: '20261223_190000_product_details' },
+  { up: more.up, down: more.down, name: '20261223_200000_more_photos' },
 ];

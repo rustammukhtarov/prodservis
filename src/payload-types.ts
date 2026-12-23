@@ -173,6 +173,7 @@ export interface UserAuthOperations {
 export interface Product {
   id: number;
   title: string;
+  cooking?: string | null;
   portion?: string | null;
   packaging?: string | null;
   pieces?: string | null;
@@ -831,6 +832,7 @@ export interface PayloadMigration {
  */
 export interface ProductsSelect<T extends boolean = true> {
   title?: T;
+  cooking?: T;
   portion?: T;
   packaging?: T;
   pieces?: T;

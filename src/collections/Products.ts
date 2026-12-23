@@ -55,6 +55,7 @@ export const Products: CollectionConfig = {
         {
           label: 'Характеристики',
           fields: [
+            { name: 'cooking', label: 'Время варки', type: 'text' },
             { name: 'portion', label: 'Фасовка', type: 'text' },
             { name: 'packaging', label: 'Вид упаковки', type: 'text' },
             { name: 'pieces', label: 'В упаковке', type: 'text' },

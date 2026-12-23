@@ -1,0 +1,102 @@
+[
+ {
+  "sku": "КТ-1EE97A1D05",
+  "sourceUrl": "https://shebekinskie.ru/catalog/lagman-lapsha/",
+  "energy": "350 ккал на 100 г",
+  "cooking": "7 мин."
+ },
+ {
+  "sku": "КТ-8A92A05512",
+  "sourceUrl": "https://shebekinskie.ru/catalog/lapsha-lingvini/",
+  "energy": "350 ккал на 100 г",
+  "cooking": "9 мин."
+ },
+ {
+  "sku": "КТ-4AD0169C45",
+  "sourceUrl": "https://shebekinskie.ru/catalog/babochki/",
+  "energy": "350 ккал на 100 г",
+  "cooking": "10 мин."
+ },
+ {
+  "sku": "КТ-069C3088FB",
+  "sourceUrl": "https://shebekinskie.ru/catalog/babochki/",
+  "energy": "350 ккал на 100 г",
+  "cooking": "10 мин."
+ },
+ {
+  "sku": "КТ-77D4A9A100",
+  "sourceUrl": "https://shebekinskie.ru/catalog/perya/",
+  "energy": "350 ккал на 100 г",
+  "cooking": "9 мин."
+ },
+ {
+  "sku": "КТ-4D43C394D8",
+  "sourceUrl": "https://shebekinskie.ru/catalog/pyeryshki/",
+  "energy": "350 ккал на 100 г",
+  "cooking": "10 мин."
+ },
+ {
+  "sku": "КТ-7F3B781C83",
+  "sourceUrl": "https://shebekinskie.ru/catalog/spagetti/",
+  "energy": "350 ккал на 100 г",
+  "cooking": "9 мин."
+ },
+ {
+  "sku": "КТ-E9232A1DEA",
+  "sourceUrl": "https://shebekinskie.ru/catalog/vermishelka/",
+  "energy": "350 ккал на 100 г",
+  "cooking": "3 мин."
+ },
+ {
+  "sku": "КТ-9F7BFE5ADD",
+  "sourceUrl": "https://barline.club/shop/tsvety_buziny_sirop_1_0_steklo_/",
+  "photoNote": "На фото вариант в стекле. Тип тары уточните при заказе.",
+  "shelfLife": "730 дней",
+  "country": "Россия"
+ },
+ {
+  "sku": "КТ-91A298DF00",
+  "sourceUrl": "https://barline.club/shop/chernaya_smorodina_sirop_1_0_steklo/",
+  "photoNote": "На фото вариант в стекле. Тип тары уточните при заказе.",
+  "shelfLife": "730 дней",
+  "country": "Россия"
+ },
+ {
+  "sku": "КТ-AE0EB2B0A4",
+  "sourceUrl": "https://barline.club/shop/imbir_sirop_1_0_steklo/",
+  "photoNote": "На фото вариант в стекле. Тип тары уточните при заказе.",
+  "shelfLife": "730 дней",
+  "manufacturer": "ООО «Микслайн»",
+  "country": "Россия"
+ },
+ {
+  "sku": "КТ-4FDB4AB56E",
+  "sourceUrl": "https://barline.club/shop/klen_sirop_1_0_steklo_/",
+  "photoNote": "На фото вариант в стекле. Тип тары уточните при заказе.",
+  "shelfLife": "730 дней",
+  "manufacturer": "ООО «Микслайн»",
+  "country": "Россия"
+ },
+ {
+  "sku": "КТ-7649FE026E",
+  "sourceUrl": "https://barline.club/shop/klubnika_sirop_1_0_steklo/",
+  "photoNote": "На фото вариант в стекле. Тип тары уточните при заказе.",
+  "shelfLife": "730 дней",
+  "country": "Россия"
+ },
+ {
+  "sku": "КТ-2137A4E1D7",
+  "sourceUrl": "https://barline.club/shop/oblepikha_sirop_1_0_steklo/",
+  "photoNote": "На фото вариант в стекле. Тип тары уточните при заказе.",
+  "shelfLife": "730 дней",
+  "manufacturer": "ООО «Микслайн»",
+  "country": "Россия"
+ },
+ {
+  "sku": "КТ-FB339E6DEE",
+  "sourceUrl": "https://barline.club/shop/ogurets_sirop_1_0_steklo/",
+  "photoNote": "На фото вариант в стекле. Тип тары уточните при заказе.",
+  "shelfLife": "730 дней",
+  "country": "Россия"
+ }
+]

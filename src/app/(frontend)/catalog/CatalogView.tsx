@@ -14,6 +14,10 @@ import { getViewer } from '../lib/viewer'
 export type SearchParams = Record<string, string | string[] | undefined>
 
 const PAGE = 24
+const productLabel = (count: number) => {
+  const form = new Intl.PluralRules('ru').select(count)
+  return form === 'one' ? 'товар' : form === 'few' ? 'товара' : 'товаров'
+}
 const list = (v: string | string[] | undefined) => (v == null ? [] : Array.isArray(v) ? v : [v]).filter(Boolean)
 const one = (v: string | string[] | undefined) => list(v)[0] ?? ''
 
@@ -154,7 +158,7 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
 
       <div className="page-head">
         <h1>{title}</h1>
-        <span className="muted">{cards.length} товаров</span>
+        <span className="muted">{cards.length} {productLabel(cards.length)}</span>
       </div>
 
       {children.length > 0 && (
