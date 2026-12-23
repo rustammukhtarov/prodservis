@@ -2,6 +2,7 @@ import credits from '@/lib/catalogCredits.json'
 import { Shell } from '../components/Shell'
 import { getViewer } from '../lib/viewer'
 
+export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Авторы фотографий' }
 
 export default async function Credits() {
