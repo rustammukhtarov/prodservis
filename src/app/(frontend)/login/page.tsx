@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <div className="auth">
         <div className="auth-box">
           <h1>Вход для клиентов</h1>
-          <p className="muted">После входа каталог покажет ваши цены.</p>
+          <p className="muted">После входа вы увидите назначенные вам цены.</p>
           <LoginForm next={next} />
           <p className="small">
             <Link href="/forgot-password">Забыли пароль?</Link>
@@ -30,7 +30,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </div>
         <div className="auth-side">
           <h2 className="h3">Ещё не клиент?</h2>
-          <p>Зарегистрируйтесь: ресторанам, магазинам и оптовикам менеджер назначит персональные цены, покупатели «для дома» могут заказывать сразу.</p>
+          <p>Зарегистрируйтесь, чтобы менеджер мог назначить вам персональные цены.</p>
           <Link href="/register" className="btn btn-outline">
             Зарегистрироваться
           </Link>

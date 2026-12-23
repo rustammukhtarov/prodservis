@@ -6,10 +6,6 @@ import { resolvePrice } from '@/lib/pricing/resolvePrice'
 import { validateInn } from '@/collections/SupplierApplications'
 
 const RETAIL = 25
-const settings = {
-  guestPriceType: { id: 30 },
-  segments: { individual: { defaultPriceType: RETAIL }, horeca: { defaultPriceType: null } },
-}
 const base = [
   { priceTypeId: 3, value: 101 },
   { priceTypeId: 4, value: 102 },
@@ -24,43 +20,50 @@ const partner = { id: 101, parent: counterparty }
 const restaurant = { id: 1, status: 'active', segment: 'horeca', buyers: [{ id: 101 }, 100] }
 
 describe('buildPriceContext', () => {
-  it('гость видит Прайс 30', () => {
-    expect(resolvePrice(1, base, buildPriceContext(null, null, settings, date))).toMatchObject({
-      price: 125,
-      source: 'guest',
-    })
+  it('гость не получает цену даже при наличии Прайса 30', () => {
+    expect(resolvePrice(1, base, buildPriceContext(null, null, date))).toBeNull()
   })
 
-  it('клиент на проверке видит гостевой прайс', () => {
-    const ctx = buildPriceContext({ ...restaurant, status: 'pending' }, partner, settings, date)
-    expect(resolvePrice(1, base, ctx)?.price).toBe(125)
+  it('заблокированный клиент не получает условия партнёра', () => {
+    expect(buildPriceContext({ ...restaurant, status: 'blocked' }, partner, date)).toEqual({ date })
+  })
+
+  it('не наследует цены отключённого контрагента', () => {
+    const ctx = buildPriceContext(restaurant, { ...partner, parent: { ...counterparty, isActive: false } }, date)
+    expect(ctx.buyerIds).toEqual([101])
+    expect(resolvePrice(1, base, ctx)).toBeNull()
+  })
+
+  it('клиент на проверке не видит цен', () => {
+    const ctx = buildPriceContext({ ...restaurant, status: 'pending' }, partner, date)
+    expect(resolvePrice(1, base, ctx)).toBeNull()
   })
 
   it('партнёр без своих условий берёт сеть и прайс у контрагента', () => {
-    const ctx = buildPriceContext(restaurant, partner, settings, date)
+    const ctx = buildPriceContext(restaurant, partner, date)
     expect(ctx).toMatchObject({ buyerIds: [101, 100], groupId: 7, priceTypeId: 3 })
     expect(resolvePrice(1, base, ctx)).toMatchObject({ price: 101, source: 'price-type' })
   })
 
   it('свой прайс партнёра важнее прайса контрагента', () => {
-    const ctx = buildPriceContext(restaurant, { ...partner, priceType: { id: 4 } }, settings, date)
+    const ctx = buildPriceContext(restaurant, { ...partner, priceType: { id: 4 } }, date)
     expect(ctx.priceTypeId).toBe(4)
   })
 
-  it('чужое юрлицо — только гостевые цены', () => {
-    const ctx = buildPriceContext(restaurant, { id: 555, priceType: 3 }, settings, date)
+  it('чужое юрлицо — без цен', () => {
+    const ctx = buildPriceContext(restaurant, { id: 555, priceType: 3 }, date)
     expect(ctx.buyerIds).toBeUndefined()
-    expect(resolvePrice(1, base, ctx)?.price).toBe(125)
+    expect(resolvePrice(1, base, ctx)).toBeNull()
   })
 
-  it('неактивное в 1С юрлицо — только гостевые цены', () => {
-    const ctx = buildPriceContext(restaurant, { ...counterparty, isActive: false }, settings, date)
-    expect(resolvePrice(1, base, ctx)?.source).toBe('guest')
+  it('неактивное в 1С юрлицо — без цен', () => {
+    const ctx = buildPriceContext(restaurant, { ...counterparty, isActive: false }, date)
+    expect(resolvePrice(1, base, ctx)).toBeNull()
   })
 
-  it('физлицо получает розничный прайс', () => {
-    const ctx = buildPriceContext({ id: 8, status: 'active', segment: 'individual' }, null, settings, date)
-    expect(resolvePrice(1, base, ctx)).toMatchObject({ price: 120, source: 'price-type' })
+  it('физлицо без назначения не получает общий розничный прайс', () => {
+    const ctx = buildPriceContext({ id: 8, status: 'active', segment: 'individual' }, null, date)
+    expect(resolvePrice(1, base, ctx)).toBeNull()
   })
 })
 

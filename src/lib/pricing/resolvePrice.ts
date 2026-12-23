@@ -5,13 +5,12 @@
  *   1. Индивидуальная цена покупателя (партнёра или его контрагента) на товар, действующая на дату.
  *   2. Цена торгов для сети клиента, действующая на дату.
  *   3. Цена по прайсу клиента (Прайс 2, 3, 4…).
- *   4. Цена по гостевому прайсу (клиент без прайса или не вошёл).
  * Если подходит несколько документов одного уровня — берётся начавшийся позже всех.
  */
 
 export type ID = string | number
 
-export type PriceSource = 'individual' | 'tender' | 'price-type' | 'guest'
+export type PriceSource = 'individual' | 'tender' | 'price-type'
 
 export interface BasePrice {
   priceTypeId: ID
@@ -40,7 +39,6 @@ export interface PriceContext {
   buyerIds?: readonly ID[]
   groupId?: ID | null
   priceTypeId?: ID | null
-  guestPriceTypeId?: ID | null
   /** Дата, на которую считаем цену (обычно — дата доставки). */
   date: Date
 }
@@ -134,9 +132,6 @@ export function resolvePrice(
 
   const own = byType(ctx.priceTypeId)
   if (own) return { price: own.value, source: 'price-type', priceTypeId: own.priceTypeId }
-
-  const guest = byType(ctx.guestPriceTypeId)
-  if (guest) return { price: guest.value, source: 'guest', priceTypeId: guest.priceTypeId }
 
   return null
 }

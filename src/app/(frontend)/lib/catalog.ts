@@ -85,6 +85,7 @@ export interface CardProduct {
   country?: string | null
   storage?: string | null
   image: { url: string; alt: string } | null
+  guest: boolean
   price: ResolvedPrice | null
 }
 
@@ -125,6 +126,7 @@ export async function toCards(viewer: Viewer, products: Product[]): Promise<Card
     country: p.country,
     storage: p.storage,
     image: imageOf(p),
+    guest: !viewer.customer,
     price: prices.get(p.id) ?? null,
   }))
 }

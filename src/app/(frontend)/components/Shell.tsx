@@ -16,7 +16,7 @@ export function Shell({ viewer, query, children }: { viewer: Viewer; query?: str
             <IconInfo />
             {customer.status === 'blocked'
               ? 'Доступ к заказам приостановлен. Свяжитесь с вашим менеджером.'
-              : 'Ваша заявка на проверке: менеджер привяжет организацию и назначит цены. Пока показываем цены для гостей.'}
+              : 'Ваша заявка на проверке: менеджер привяжет организацию и назначит цены.'}
           </p>
         </div>
       )}
@@ -31,7 +31,7 @@ export function GuestPriceNotice() {
     <p className="notice notice-warn">
       <IconInfo />
       <span>
-        Вы видите цены для гостей. <Link href="/login">Войдите</Link> — покажем ваши персональные цены.
+        <Link href="/login">Войдите</Link>, чтобы увидеть назначенные вам цены.
       </span>
     </p>
   )

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone, salesAccess } from '../access'
+import { salesAccess, staffOnly } from '../access'
 import { guid1CField } from '../fields/common'
 
 /** Прайсы (виды цен 1С): Прайс 2, Прайс 3, Прайс 4… */
@@ -9,17 +9,17 @@ export const PriceTypes: CollectionConfig = {
   labels: { singular: 'Прайс', plural: 'Прайсы' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'isGuestDefault', 'sort'],
+    defaultColumns: ['title', 'sort'],
     group: 'Цены',
-    description: 'Виды цен из 1С. Клиенту назначается один прайс; гость видит прайс «по умолчанию».',
+    description: 'Виды цен из 1С. Прайс назначается покупателю. Без входа цены скрыты.',
   },
-  access: { read: anyone, create: salesAccess, update: salesAccess, delete: salesAccess },
+  access: { read: staffOnly, create: salesAccess, update: salesAccess, delete: salesAccess },
   defaultSort: 'sort',
   fields: [
     { name: 'title', label: 'Название', type: 'text', required: true },
     {
       name: 'isGuestDefault',
-      label: 'Показывать гостям (без входа)',
+      admin: { hidden: true },
       type: 'checkbox',
       defaultValue: false,
     },

@@ -39,8 +39,6 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
   const inStock = one(searchParams.inStock) === '1'
   const countries = list(searchParams.country)
   const storages = list(searchParams.storage)
-  const priceFrom = Number(one(searchParams.from)) || 0
-  const priceTo = Number(one(searchParams.to)) || 0
   const sort = one(searchParams.sort)
   const page = Math.max(1, Number(one(searchParams.page)) || 1)
 
@@ -64,7 +62,10 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
   )
 
   let cards = await toCards(viewer, countries.length ? docs.filter((p) => countries.includes(p.country ?? '')) : docs)
-  if (priceFrom) cards = cards.filter((c) => (c.price?.price ?? Infinity) >= priceFrom)
+  const hasPrices = cards.some((c) => c.price != null)
+  const priceFrom = hasPrices ? Number(one(searchParams.from)) || 0 : 0
+  const priceTo = hasPrices ? Number(one(searchParams.to)) || 0 : 0
+  if (priceFrom) cards = cards.filter((c) => c.price && c.price.price >= priceFrom)
   if (priceTo) cards = cards.filter((c) => (c.price?.price ?? Infinity) <= priceTo)
 
   const mine = (c: (typeof cards)[number]) => (c.price?.source === 'individual' ? 0 : c.price?.source === 'tender' ? 1 : 2)
@@ -177,19 +178,21 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
                 </label>
               ))}
             </fieldset>
-            <fieldset>
-              <legend>Цена за единицу, ₽</legend>
-              <div className="range">
-                <label>
-                  от
-                  <input type="number" name="from" min={0} inputMode="numeric" defaultValue={priceFrom || ''} />
-                </label>
-                <label>
-                  до
-                  <input type="number" name="to" min={0} inputMode="numeric" defaultValue={priceTo || ''} />
-                </label>
-              </div>
-            </fieldset>
+            {hasPrices && (
+              <fieldset>
+                <legend>Цена за единицу, ₽</legend>
+                <div className="range">
+                  <label>
+                    от
+                    <input type="number" name="from" min={0} inputMode="numeric" defaultValue={priceFrom || ''} />
+                  </label>
+                  <label>
+                    до
+                    <input type="number" name="to" min={0} inputMode="numeric" defaultValue={priceTo || ''} />
+                  </label>
+                </div>
+              </fieldset>
+            )}
             <div className="filters-actions">
               <button type="submit" className="btn btn-primary">
                 Применить
@@ -214,7 +217,7 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
               <label>
                 Сортировка{' '}
                 <select name="sort" defaultValue={sort}>
-                  {SORTS.filter((s) => s.value !== 'mine' || hasMine).map((s) => (
+                  {SORTS.filter((s) => s.value === 'mine' ? hasMine : hasPrices || !['cheap', 'expensive'].includes(s.value)).map((s) => (
                     <option key={s.value} value={s.value}>
                       {s.label}
                     </option>

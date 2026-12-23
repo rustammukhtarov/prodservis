@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 
-import { buildPriceContext, type BuyerLike, type CustomerLike } from './priceContext'
+import { buildPriceContext, type CustomerLike } from './priceContext'
 import { type Agreement, moscowDay, resolvePrice, type ResolvedPrice } from './resolvePrice'
 
 type Rel = number | { id: number } | null | undefined
@@ -21,39 +21,13 @@ export async function getPrices(
   opts: { customer: CustomerLike | null; buyerId?: number | null; productIds: number[]; date?: Date },
 ): Promise<Map<number, ResolvedPrice | null>> {
   const date = opts.date ?? new Date()
-  const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })
-  // Прайс для гостей не выбран в настройках — берём прайс с галочкой «Показывать гостям».
-  if (!settings.guestPriceType) {
-    const fallback = await payload.find({
-      collection: 'price-types',
-      where: { isGuestDefault: { equals: true } },
-      limit: 1,
-      depth: 0,
-      overrideAccess: true,
-    })
-    if (fallback.docs[0]) settings.guestPriceType = fallback.docs[0].id
-  }
+  if (opts.customer?.status !== 'active' || !opts.buyerId || !opts.productIds.length) return new Map()
 
-  let buyer: BuyerLike | null = null
-  if (opts.customer && opts.buyerId) {
-    const doc = await payload
-      .findByID({ collection: 'buyers', id: opts.buyerId, depth: 1, overrideAccess: true })
-      .catch(() => null)
-    if (doc) {
-      const parent = doc.parent && typeof doc.parent === 'object' ? doc.parent : null
-      buyer = {
-        id: doc.id,
-        isActive: doc.isActive,
-        group: idOf(doc.group as Rel),
-        priceType: idOf(doc.priceType as Rel),
-        parent: parent
-          ? { id: parent.id, group: idOf(parent.group as Rel), priceType: idOf(parent.priceType as Rel) }
-          : idOf(doc.parent as Rel),
-      }
-    }
-  }
-
-  const ctx = buildPriceContext(opts.customer, buyer, settings as never, date)
+  const buyer = await payload
+    .findByID({ collection: 'buyers', id: opts.buyerId, depth: 1, overrideAccess: true })
+    .catch(() => null)
+  const ctx = buildPriceContext(opts.customer, buyer, date)
+  if (!ctx.buyerIds?.length) return new Map()
 
   const products = await payload.find({
     collection: 'products',

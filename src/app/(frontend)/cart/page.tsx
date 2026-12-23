@@ -97,9 +97,9 @@ export default async function CartPage({ searchParams }: { searchParams: Promise
           <aside className="cart-side" aria-label="Оформление заказа">
             <div className="cart-total">
               <span>Итого</span>
-              <strong>{rub(cart.total)}</strong>
+              <strong>{cart.blocked.length ? '—' : rub(cart.total)}</strong>
             </div>
-            {cart.minOrder.minOrderSum > 0 && (
+            {!cart.blocked.length && cart.minOrder.minOrderSum > 0 && (
               <p className={`small ${cart.minOrder.ok ? 'muted' : 'form-error'}`}>
                 Минимальный заказ — {rub(cart.minOrder.minOrderSum)}
               </p>
@@ -163,7 +163,7 @@ export default async function CartPage({ searchParams }: { searchParams: Promise
                   contactName={customer.name ?? ''}
                   contactPhone={customer.phone ?? ''}
                   disabled={disabled}
-                  total={rub(cart.total)}
+                  total={cart.blocked.length ? '—' : rub(cart.total)}
                 />
               </>
             )}

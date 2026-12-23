@@ -74,7 +74,7 @@ export const SiteSettings: GlobalConfig = {
               label: 'Прайс для гостей',
               type: 'relationship',
               relationTo: 'price-types',
-              admin: { description: 'Какие цены видит посетитель без входа. Пусто — цены скрыты до входа.' },
+              admin: { hidden: true },
             },
             {
               name: 'segments',
@@ -111,7 +111,7 @@ export const SiteSettings: GlobalConfig = {
                         label: 'Прайс по умолчанию',
                         type: 'relationship' as const,
                         relationTo: 'price-types' as const,
-                        admin: { description: 'Если клиенту не назначен свой прайс' },
+                        admin: { hidden: true },
                       },
                       {
                         name: 'autoApprove',
@@ -121,7 +121,7 @@ export const SiteSettings: GlobalConfig = {
                         admin: {
                           description: segment.b2b
                             ? 'Для юрлиц не рекомендуется: менеджер проверяет ИНН и назначает прайс'
-                            : 'Физлицо может заказывать сразу после регистрации',
+                            : 'Для заказа также нужны назначенные цены',
                         },
                       },
                     ],

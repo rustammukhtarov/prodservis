@@ -112,7 +112,7 @@ export async function Header({ viewer, query }: { viewer: Viewer; query?: string
                 <IconCart />
                 {cart.count > 0 && <span className="cart-badge">{cart.count}</span>}
               </span>
-              {cart.count > 0 ? rub(cart.total) : 'Корзина'}
+              {cart.count > 0 && !cart.blocked.length ? rub(cart.total) : 'Корзина'}
             </Link>
           </nav>
         </div>

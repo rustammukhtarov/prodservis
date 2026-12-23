@@ -13,6 +13,7 @@ export function Availability({ p }: { p: CardProduct }) {
 
 export function PriceLine({ p, big }: { p: CardProduct; big?: boolean }) {
   const unit = UNIT_SHORT[p.unit] ?? p.unit
+  if (p.guest) return <Link href="/login">Войти, чтобы увидеть цены</Link>
   if (!p.price) return <span className="muted">Цена по запросу</span>
   return (
     <span className={big ? 'price price-big' : 'price'}>

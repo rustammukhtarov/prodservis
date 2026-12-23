@@ -22,16 +22,12 @@ const agreement = (over: Partial<Agreement> & Pick<Agreement, 'kind'>): Agreemen
 const monday = new Date('2026-10-19T09:00:00+03:00')
 
 describe('resolvePrice', () => {
-  it('гость видит гостевой прайс', () => {
-    expect(resolvePrice(42, base, { date: monday, guestPriceTypeId: P5 })).toEqual({
-      price: 103,
-      source: 'guest',
-      priceTypeId: P5,
-    })
+  it('без назначенной цены на товар другие прайсы недоступны', () => {
+    expect(resolvePrice(42, base, { date: monday, buyerIds: [1], priceTypeId: 'missing' })).toBeNull()
   })
 
   it('клиент без торгов получает свой прайс', () => {
-    const r = resolvePrice(42, base, { date: monday, buyerIds: [1], priceTypeId: P4, guestPriceTypeId: P5 })
+    const r = resolvePrice(42, base, { date: monday, buyerIds: [1], priceTypeId: P4 })
     expect(r).toMatchObject({ price: 102, source: 'price-type' })
   })
 

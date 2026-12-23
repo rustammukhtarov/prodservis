@@ -9,6 +9,7 @@ import { emailLayout, sendSafe, siteURL, staffRecipients } from '@/lib/email'
 import { orderSummaryHtml } from '@/lib/orderEmail'
 import type { Buyer, Order, Product } from '@/payload-types'
 
+import { toCards } from './lib/catalog'
 import { buildCart, readCart, writeCart } from './lib/cart'
 import { BUYER_COOKIE, dayToDate, getViewer } from './lib/viewer'
 
@@ -30,12 +31,13 @@ export async function chooseBuyer(formData: FormData) {
 
 /** Поставить количество товара в корзине (0 — убрать). Возвращает итоговое количество. */
 export async function setCartQty(productId: number, qty: number): Promise<number> {
-  const { payload } = await getViewer()
+  const viewer = await getViewer()
+  const { payload } = viewer
   const cart = await readCart()
   const product = (await payload
     .findByID({ collection: 'products', id: productId, depth: 0 })
     .catch(() => null)) as Product | null
-  if (!product || product.isActive === false) {
+  if (!product || product.isActive === false || (qty > 0 && !(await toCards(viewer, [product]))[0]?.price)) {
     cart.delete(productId)
     await writeCart(cart)
     return 0

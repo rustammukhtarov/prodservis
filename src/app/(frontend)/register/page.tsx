@@ -27,7 +27,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
       <div className="auth auth-wide">
         <div className="auth-box">
           <h1>Стать клиентом</h1>
-          <p className="muted">Зарегистрируйтесь — и каталог покажет ваши цены.</p>
+          <p className="muted">Цены появятся после регистрации и назначения условий менеджером.</p>
           <RegisterForm action={registerCustomer} open={open} initialType={open.includes(type) ? type : (open[0] ?? 'horeca')} />
         </div>
         <aside className="auth-side">
