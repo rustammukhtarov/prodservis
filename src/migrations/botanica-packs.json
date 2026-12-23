@@ -1,0 +1,150 @@
+[
+ {
+  "sku": "КТ-F894ACA191",
+  "slug": "goroshek-zelenyy-konserv-zh-b-botanica-400-gr-1h12-sht-f894aca191",
+  "before": {
+   "sourceUrl": null,
+   "country": null,
+   "cut": "Зелёный горошек",
+   "grade": null,
+   "portion": "400 г",
+   "text": "Горошек подходит для оливье, винегрета и овощных гарниров. Перед смешиванием с заправкой откиньте его на сито. Фасовка — 400 г."
+  },
+  "after": {
+   "sourceUrl": "https://gfc-russia.ru/catalog/konservaciya/kukuruza-goroshek/240510-goroshek-zelenyj-konservirovannyj-vysshij-sort-gost-botanica-425ml-400gr-240gr-zh-b-12sht-kor-rossiya",
+   "country": "Россия",
+   "cut": "Зелёный горошек из мозговых сортов",
+   "grade": "Высший сорт",
+   "portion": "400 г / 425 мл",
+   "text": "Горошек подходит для оливье, винегрета и овощных гарниров. Перед смешиванием с заправкой откиньте его на сито. Масса горошка без заливки — 240 г."
+  }
+ },
+ {
+  "sku": "КТ-AABB7408ED",
+  "slug": "griby-assorti-marinov-botanisa-st-b-580-ml-530-gr-1h12-sht-aabb7408ed",
+  "before": {
+   "sourceUrl": null
+  },
+  "after": {
+   "sourceUrl": "https://ekaterinburg.frutoss.ru/griby-marinovannye-assorti-botanica-580-ml"
+  }
+ },
+ {
+  "sku": "КТ-C4505F441D",
+  "slug": "griby-opyata-marinov-botanisa-st-b-370-ml-1h12-sht-c4505f441d",
+  "before": {
+   "sourceUrl": null,
+   "cut": "Опята"
+  },
+  "after": {
+   "sourceUrl": "https://ekaterinburg.frutoss.ru/opyata-celye-konserv-botanica-370-ml-1-sht",
+   "cut": "Целые"
+  }
+ },
+ {
+  "sku": "КТ-DA5C297ECB",
+  "slug": "griby-opyata-tselye-marin-botanisa-580-ml-530-gr-1h12-sht-da5c297ecb",
+  "before": {
+   "sourceUrl": null,
+   "packaging": null,
+   "country": null,
+   "cut": "Целые",
+   "text": "Целые опята удобно подавать на закусочной тарелке или выкладывать поверх салата. К грибам подойдут красный лук и свежая зелень. Фасовка — 580 мл / 530 г."
+  },
+  "after": {
+   "sourceUrl": "https://gfc-russia.ru/catalog/produktsiya-dlya-panaziatskoy-kukhni/griby/240516-griby-opyata-nameko-marinovannye-botanica-580ml-530gr-310gr-12sht-kor-kitaj",
+   "packaging": "Стеклянная банка",
+   "country": "Китай",
+   "cut": "Целые опята намеко",
+   "text": "Целые опята удобно подавать на закусочной тарелке или выкладывать поверх салата. К грибам подойдут красный лук и свежая зелень. Масса опят без маринада — 310 г."
+  }
+ },
+ {
+  "sku": "КТ-B25D0E46BB",
+  "slug": "griby-shampin-ony-tselye-marin-botanisa-st-b-580-ml-530-gr-1h12-sht-b25d0e46bb",
+  "before": {
+   "sourceUrl": null,
+   "photoNote": null
+  },
+  "after": {
+   "sourceUrl": "https://ekaterinburg.frutoss.ru/griby-marinovannye-shampinony-celye-konserv-botanica-580-ml",
+   "photoNote": "Фото линейки Botanica. Объём банки — 580 мл."
+  }
+ },
+ {
+  "sku": "КТ-8AEB2A2B29",
+  "slug": "griby-shampin-ony-tselye-marinov-botanisa-st-b-370-ml-1h12-sht-8aeb2a2b29",
+  "before": {
+   "sourceUrl": null,
+   "photoNote": null
+  },
+  "after": {
+   "sourceUrl": "https://ekaterinburg.frutoss.ru/griby-marinovannye-shampinony-celye-konserv-botanica-370-ml",
+   "photoNote": "Фото линейки Botanica. Объём банки — 370 мл."
+  }
+ },
+ {
+  "sku": "КТ-ED6F5875F0",
+  "slug": "imbir-marinovannyy-belyy-botanica-1-kg-1-10kg-sht-ed6f5875f0",
+  "before": {
+   "sourceUrl": null,
+   "packaging": null,
+   "country": null,
+   "text": "Подавайте маринованный имбирь отдельно к суши и роллам. Для салата с огурцом и рисовой лапшой нарежьте его тонкой соломкой. Фасовка — 1 кг."
+  },
+  "after": {
+   "sourceUrl": "https://gfc-russia.ru/catalog/produktsiya-dlya-panaziatskoy-kukhni/imbir-vassabi-soevyj-sous/241819-imbir-marinovannyj-belyj-botanica-1-4kg-ves-suhogo-veshch-va-1kg-10sht-kor-kitaj",
+   "packaging": "Пакет",
+   "country": "Китай",
+   "text": "Подавайте маринованный имбирь отдельно к суши и роллам. Для салата с огурцом и рисовой лапшой нарежьте его тонкой соломкой. Масса с маринадом — 1,4 кг, без маринада — 1 кг."
+  }
+ },
+ {
+  "sku": "КТ-533D4BD1EB",
+  "slug": "perets-halapen-o-botanica-370-ml-12-st-b-sht-533d4bd1eb",
+  "before": {
+   "sourceUrl": null,
+   "cut": "Халапеньо"
+  },
+  "after": {
+   "sourceUrl": "https://ekaterinburg.frutoss.ru/perec-halapeno-rezanyj-konserv-botanica-370-ml",
+   "cut": "Нарезка"
+  }
+ },
+ {
+  "sku": "КТ-2262BF5AFF",
+  "slug": "perets-halapen-o-botanisa-3-kg-1h6sht-2262bf5aff",
+  "before": {
+   "sourceUrl": null,
+   "packaging": null,
+   "country": null,
+   "cut": "Халапеньо",
+   "portion": "3 кг",
+   "text": "Халапеньо придаёт остроту бургерам, пицце и начос. Для соуса сальса мелко нарежьте перец и вводите небольшими порциями. Фасовка — 3 кг.",
+   "ean": null
+  },
+  "after": {
+   "sourceUrl": "https://gfc-russia.ru/catalog/konservaciya/ovoshchi-griby/240519-perec-halapeno-rezanyj-botanica-3100ml-3000gr-1560gr-6sht-kor-egipet",
+   "packaging": "Жестяная банка",
+   "country": "Египет",
+   "cut": "Нарезка",
+   "portion": "3 кг / 3100 мл",
+   "text": "Халапеньо придаёт остроту бургерам, пицце и начос. Для соуса сальса мелко нарежьте перец и вводите небольшими порциями. Масса перца без заливки — 1560 г.",
+   "ean": "4650118460621"
+  }
+ },
+ {
+  "sku": "КТ-5F03065E25",
+  "slug": "sous-rybnyy-botanica-690-ml-1-12-sht-5f03065e25",
+  "before": {
+   "sourceUrl": null,
+   "packaging": null,
+   "country": null
+  },
+  "after": {
+   "sourceUrl": "https://gfc-russia.ru/catalog/produktsiya-dlya-panaziatskoy-kukhni/sousa-pasty-pripravy/240496-sous-rybnyj-botanica-690ml-12sht-kor-tailand",
+   "packaging": "Бутылка",
+   "country": "Таиланд"
+  }
+ }
+]
