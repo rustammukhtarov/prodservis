@@ -8,7 +8,7 @@ import type { Category, Product } from '@/payload-types'
 
 import { Availability, BuyControl, PriceLine, ProductGrid } from '../../components/ProductCard'
 import { readCart } from '../../lib/cart'
-import { GuestPriceNotice, Shell } from '../../components/Shell'
+import { Shell } from '../../components/Shell'
 import {
   allImages,
   categoryPath,
@@ -51,6 +51,8 @@ export default async function ProductPage({ params }: Props) {
   const unit = UNIT_SHORT[product.unit] ?? product.unit
   const note = priceNote(card.price)
   const images = allImages(product)
+  const illustration = images.length === 0 && card.image
+  if (illustration) images.push({ ...illustration, thumb: illustration.url })
   const all = await getCategories()
   const cat = typeof product.category === 'object' ? (product.category as Category) : null
   const crumbs = cat ? categoryPath(all, all.find((c) => c.id === cat.id) ?? cat) : []
@@ -105,6 +107,7 @@ export default async function ProductPage({ params }: Props) {
           ) : (
             <div className="gallery-main gallery-empty">Фото скоро</div>
           )}
+          {illustration && <p className="muted small">Иллюстрация категории. Внешний вид и упаковка могут отличаться.</p>}
           {images.length > 1 && (
             <div className="gallery-thumbs">
               {images.slice(1, 5).map((im) => (
@@ -132,7 +135,6 @@ export default async function ProductPage({ params }: Props) {
             </span>
             {card.price && <BuyControl p={card} qty={(await readCart()).get(card.id) ?? 0} big />}
           </div>
-          {!viewer.customer && <GuestPriceNotice />}
 
           <section>
             <h2 className="h3">Характеристики</h2>

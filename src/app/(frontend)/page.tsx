@@ -5,8 +5,8 @@ import type { Media, Product } from '@/payload-types'
 
 import { IconCalendar, IconCheck, IconTag, IconTruck } from './components/Icons'
 import { ProductGrid } from './components/ProductCard'
-import { GuestPriceNotice, Shell } from './components/Shell'
-import { getCategories, parentId, slotLabel, toCards } from './lib/catalog'
+import { Shell } from './components/Shell'
+import { catalogImage, getCategories, parentId, slotLabel, toCards } from './lib/catalog'
 import { getViewer } from './lib/viewer'
 
 export const dynamic = 'force-dynamic'
@@ -49,8 +49,18 @@ export default async function HomePage() {
     limit: 10,
     depth: 1,
   })
-  const cards = await toCards(viewer, fresh.docs as Product[])
-  const isGuestPrices = !viewer.customer || viewer.customer.status !== 'active'
+  const featured = fresh.docs.length ? fresh : await viewer.payload.find({
+    collection: 'products',
+    where: { and: [{ isActive: { not_equals: false } }, { slug: { in: [
+      'tomaty-rozovye-azerbaydzhan-kg-b5ea16b165', 'avokado-hass-kg-bb5c4666dd',
+      'bazilik-zelenyy-kg-b7ff5a9f5e', 'griby-shampin-ony-1h3-kg-b599bfabcb',
+      'limony-1-18-kg-95ebfdf113', 'yabloki-grenni-smit-srednie-1-13-kg-09fc592129',
+      'golubika-125-gr-sht-4935c54b6d', 'klubnika-kg-a7925f9a8b', 'perets-krasnyy-1-5-kg-73828501ea',
+      'kartofel-rossiya-kg-e9e9e3e43e',
+    ] } }] },
+    depth: 1, limit: 10,
+  })
+  const cards = await toCards(viewer, featured.docs as Product[])
 
   return (
     <Shell viewer={viewer}>
@@ -61,7 +71,7 @@ export default async function HomePage() {
           )}
           <h1>Свежие овощи, фрукты и бакалея для ресторанов и магазинов</h1>
           <p className="lead">
-            Войдите — и каталог покажет ваши цены: прайс, цены торгов вашей сети и индивидуальные условия.
+            Выберите продукты для вашего меню. Принимаем заказы круглосуточно.
           </p>
           <div className="row-btns">
             <Link href="/catalog" className="btn btn-primary btn-lg">
@@ -118,6 +128,7 @@ export default async function HomePage() {
         <div className="tiles">
           {categories.map((c) => {
             const img = c.image && typeof c.image === 'object' ? (c.image as Media) : null
+            const src = img?.sizes?.card?.url || img?.url || catalogImage(c.slug)
             return (
               <Link
                 key={c.id}
@@ -126,9 +137,9 @@ export default async function HomePage() {
                 style={{ background: 'var(--green-soft)' }}
               >
                 <span className="tile-title">{c.title}</span>
-                {img?.url && (
+                {src && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={img.sizes?.card?.url || img.url} alt="" loading="lazy" />
+                  <img src={src} alt="" loading="lazy" />
                 )}
               </Link>
             )
@@ -139,10 +150,9 @@ export default async function HomePage() {
       {cards.length > 0 && (
         <section className="section">
           <div className="section-head">
-            <h2>В наличии сейчас</h2>
-            <Link href="/catalog?inStock=1">Смотреть все</Link>
+            <h2>{fresh.docs.length ? 'В наличии сейчас' : 'Из нашего каталога'}</h2>
+            <Link href={fresh.docs.length ? '/catalog?inStock=1' : '/catalog'}>Смотреть все</Link>
           </div>
-          {isGuestPrices && !viewer.customer && <GuestPriceNotice />}
           <ProductGrid items={cards} />
         </section>
       )}

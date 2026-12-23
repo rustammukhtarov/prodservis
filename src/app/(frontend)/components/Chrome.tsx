@@ -155,6 +155,7 @@ export function Footer({ viewer }: { viewer: Viewer }) {
         <nav aria-label="Документы" className="footer-col">
           <strong>Документы</strong>
           <Link href="/info/oferta">Публичная оферта</Link>
+          <Link href="/photo-credits">Авторы фотографий</Link>
           <Link href="/info/politika-konfidentsialnosti">Политика обработки персональных данных</Link>
         </nav>
       </div>

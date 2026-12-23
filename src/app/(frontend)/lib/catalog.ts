@@ -1,3 +1,4 @@
+import art from '@/lib/catalogImages.json'
 import { cache } from 'react'
 
 import type { Category, Media, Product } from '@/payload-types'
@@ -89,9 +90,17 @@ export interface CardProduct {
   price: ResolvedPrice | null
 }
 
+export function catalogImage(slug?: string | null) {
+  const file = slug && (art as Record<string, string>)[slug]
+  return file ? '/catalog-art/' + file : null
+}
+
 const imageOf = (p: Product, size: 'card' | 'large' = 'card'): CardProduct['image'] => {
   const first = (p.images ?? [])[0]
-  if (!first || typeof first !== 'object') return null
+  if (!first || typeof first !== 'object') {
+    const url = catalogImage(p.slug)
+    return url ? { url, alt: 'Иллюстрация категории' } : null
+  }
   const m = first as Media
   const url = m.sizes?.[size]?.url || m.url
   return url ? { url, alt: m.alt || p.title } : null

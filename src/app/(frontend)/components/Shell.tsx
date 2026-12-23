@@ -1,5 +1,3 @@
-import Link from 'next/link'
-
 import type { Viewer } from '../lib/viewer'
 import { Footer, Header } from './Chrome'
 import { IconInfo } from './Icons'
@@ -23,16 +21,5 @@ export function Shell({ viewer, query, children }: { viewer: Viewer; query?: str
       <main className="wrap main">{children}</main>
       <Footer viewer={viewer} />
     </>
-  )
-}
-
-export function GuestPriceNotice() {
-  return (
-    <p className="notice notice-warn">
-      <IconInfo />
-      <span>
-        <Link href="/login">Войдите</Link>, чтобы увидеть назначенные вам цены.
-      </span>
-    </p>
   )
 }

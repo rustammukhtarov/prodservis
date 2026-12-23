@@ -7,8 +7,8 @@ import type { Category, Product } from '@/payload-types'
 import { AutoSubmit, MobileCollapse } from '../components/ClientBits'
 import { IconCheck } from '../components/Icons'
 import { ProductGrid } from '../components/ProductCard'
-import { GuestPriceNotice, Shell } from '../components/Shell'
-import { categoryPath, getCategories, parentId, STORAGE_LABEL, slotLabel, subtreeIds, toCards, weekdayLabel } from '../lib/catalog'
+import { Shell } from '../components/Shell'
+import { catalogImage, UNIT_SHORT, categoryPath, getCategories, parentId, STORAGE_LABEL, slotLabel, subtreeIds, toCards, weekdayLabel } from '../lib/catalog'
 import { getViewer } from '../lib/viewer'
 
 export type SearchParams = Record<string, string | string[] | undefined>
@@ -39,6 +39,8 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
   const inStock = one(searchParams.inStock) === '1'
   const countries = list(searchParams.country)
   const storages = list(searchParams.storage)
+  const units = list(searchParams.unit)
+  const brand = one(searchParams.brand)
   const sort = one(searchParams.sort)
   const page = Math.max(1, Number(one(searchParams.page)) || 1)
 
@@ -46,13 +48,16 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
   if (current) base.push({ category: { in: subtreeIds(all, current.id) } })
   if (q) base.push({ or: [{ title: { like: q } }, { sku: { like: q } }, { brand: { like: q } }] })
   if (inStock) base.push({ stock: { greater_than: 0 } })
-  if (storages.length) base.push({ storage: { in: storages } })
+
 
   const found = await viewer.payload.find({
     collection: 'products',
     where: { and: base },
     sort: 'title',
-    limit: 3000,
+    select: {
+      title: true, sku: true, slug: true, stock: true, unit: true, images: true,
+      storage: true, country: true, brand: true, step: true, minQty: true, nextDelivery: true,
+    },
     depth: 1,
     pagination: false,
   })
@@ -61,7 +66,14 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
     a.localeCompare(b, 'ru'),
   )
 
-  let cards = await toCards(viewer, countries.length ? docs.filter((p) => countries.includes(p.country ?? '')) : docs)
+  const brands = [...new Set(docs.flatMap(p => p.brand ? [p.brand] : []))].sort((a, b) => a.localeCompare(b, 'ru'))
+  const availableUnits = [...new Set(docs.map(p => p.unit))]
+  const availableStorage = new Set<string>(docs.flatMap(p => p.storage ? [p.storage] : []))
+  const filtered = docs.filter(p =>
+    (!countries.length || countries.includes(p.country ?? '')) &&
+    (!storages.length || storages.includes(p.storage ?? '')) &&
+    (!units.length || units.includes(p.unit)) && (!brand || p.brand === brand))
+  let cards = await toCards(viewer, filtered)
   const hasPrices = cards.some((c) => c.price != null)
   const priceFrom = hasPrices ? Number(one(searchParams.from)) || 0 : 0
   const priceTo = hasPrices ? Number(one(searchParams.to)) || 0 : 0
@@ -73,13 +85,16 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
   cards.sort((a, b) => {
     if (sort === 'cheap') return (a.price?.price ?? Infinity) - (b.price?.price ?? Infinity)
     if (sort === 'expensive') return (b.price?.price ?? -1) - (a.price?.price ?? -1)
+    if (!sort && !current && !q && (a.stock > 0) === (b.stock > 0)) {
+      return (a.id * 997 % 7919) - (b.id * 997 % 7919)
+    }
     if (sort === 'name') return byName(a, b)
     if (sort === 'mine') return mine(a) - mine(b) || byName(a, b)
     return Number(b.stock > 0) - Number(a.stock > 0) || byName(a, b)
   })
 
   const shown = cards.slice(0, page * PAGE)
-  const activeFilters = [inStock, countries.length, storages.length, priceFrom || priceTo].filter(Boolean).length
+  const activeFilters = [inStock, countries.length, storages.length, units.length, brand, priceFrom || priceTo].filter(Boolean).length
   const hasMine = cards.some((c) => c.price?.source === 'tender' || c.price?.source === 'individual')
 
   // Ссылки сохраняют текущие фильтры.
@@ -97,7 +112,6 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
   const children = all.filter((c) => parentId(c) === (current?.id ?? null))
   const crumbs = current ? categoryPath(all, current) : []
   const title = current ? current.title : q ? `Поиск: «${q}»` : 'Каталог'
-  const isGuest = !viewer.customer
 
   return (
     <Shell viewer={viewer} query={q}>
@@ -131,6 +145,11 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
           </Link>
           {children.map((c) => (
             <Link key={c.id} href={`/catalog/${c.slug}`} className="chip-link">
+              {(typeof c.image === 'object' && c.image?.url || catalogImage(c.slug)) && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img width={32} height={32} alt="" loading="lazy"
+                  src={(typeof c.image === 'object' && c.image?.url) || catalogImage(c.slug) || undefined} />
+              )}
               {c.title}
             </Link>
           ))}
@@ -169,15 +188,34 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
                 )}
               </fieldset>
             )}
-            <fieldset>
+            {(brands.length > 0 || brand) && (
+              <label className="field">Бренд
+                <select name="brand" defaultValue={brand}>
+                  <option value="">Все бренды</option>
+                  {brands.map(b => <option key={b} value={b}>{b}</option>)}
+                </select>
+              </label>
+            )}
+            {(availableUnits.length > 1 || units.length > 0) && (
+              <fieldset>
+                <legend>Единица заказа</legend>
+                {availableUnits.map(u => (
+                  <label key={u} className="check">
+                    <input type="checkbox" name="unit" value={u} defaultChecked={units.includes(u)} />
+                    {UNIT_SHORT[u] || u}
+                  </label>
+                ))}
+              </fieldset>
+            )}
+            {(docs.some(p => p.storage) || storages.length > 0) && <fieldset>
               <legend>Хранение</legend>
-              {Object.entries(STORAGE_LABEL).map(([value, label]) => (
+              {Object.entries(STORAGE_LABEL).filter(([v]) => availableStorage.has(v) || storages.includes(v)).map(([value, label]) => (
                 <label key={value} className="check">
                   <input type="checkbox" name="storage" value={value} defaultChecked={storages.includes(value)} />{' '}
                   {label}
                 </label>
               ))}
-            </fieldset>
+            </fieldset>}
             {hasPrices && (
               <fieldset>
                 <legend>Цена за единицу, ₽</legend>
@@ -207,9 +245,9 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
 
         <section aria-label="Товары" className="catalog-list">
           <div className="list-head">
-            <p className="notice notice-ok">
+            {hasPrices && <p className="notice notice-ok">
               <IconCheck size={16} /> Цены на доставку {viewer.nextSlot ? slotLabel(viewer.nextSlot) : weekdayLabel(viewer.deliveryDate)}
-            </p>
+            </p>}
             <AutoSubmit className="sort-form">
               {Object.entries(searchParams)
                 .filter(([k]) => k !== 'sort' && k !== 'page')
@@ -229,7 +267,6 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
               </noscript>
             </AutoSubmit>
           </div>
-          {isGuest && <GuestPriceNotice />}
           {shown.length ? (
             <ProductGrid items={shown} />
           ) : (

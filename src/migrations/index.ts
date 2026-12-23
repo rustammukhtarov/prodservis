@@ -6,6 +6,8 @@ import * as migration_20261106_080218_segments_open from './20261106_080218_segm
 
 import * as maxContact from './20261125_120000_max_contact';
 
+import * as catalog from './20261223_160000_catalog';
+
 export const migrations = [
   {
     up: migration_20261015_122220_initial.up,
@@ -33,4 +35,5 @@ export const migrations = [
     name: '20261106_080218_segments_open'
   },
   { up: maxContact.up, down: maxContact.down, name: '20261125_120000_max_contact' },
+  { up: catalog.up, down: catalog.down, name: '20261223_160000_catalog' },
 ];
