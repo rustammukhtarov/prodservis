@@ -44,6 +44,7 @@ export function ProductCard({ p, qty = 0 }: { p: CardProduct; qty?: number }) {
       <Link href={href} className="card-title">
         {p.title}
       </Link>
+      {p.details && <span className="small product-details">{p.details}</span>}
       {note && <span className={`chip chip-${note.tone}`}>{note.text}</span>}
       <PriceLine p={p} />
       <span className="muted small">

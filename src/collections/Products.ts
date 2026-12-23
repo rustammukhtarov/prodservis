@@ -53,6 +53,31 @@ export const Products: CollectionConfig = {
           ],
         },
         {
+          label: 'Характеристики',
+          fields: [
+            { name: 'portion', label: 'Фасовка', type: 'text' },
+            { name: 'packaging', label: 'Вид упаковки', type: 'text' },
+            { name: 'pieces', label: 'В упаковке', type: 'text' },
+            { name: 'packMark', label: 'Маркировка упаковки', type: 'text' },
+            { name: 'variety', label: 'Сорт', type: 'text' },
+            { name: 'grade', label: 'Товарный сорт', type: 'text' },
+            { name: 'caliber', label: 'Калибр', type: 'text' },
+            { name: 'itemSize', label: 'Размер', type: 'text' },
+            { name: 'color', label: 'Цвет', type: 'text' },
+            { name: 'cut', label: 'Вид продукта', type: 'text' },
+            { name: 'processing', label: 'Обработка', type: 'text' },
+            { name: 'fatContent', label: 'Жирность', type: 'text' },
+            { name: 'flavor', label: 'Вкус', type: 'text' },
+            { name: 'sugarInfo', label: 'Сахар', type: 'text' },
+            { name: 'energy', label: 'Энергетическая ценность', type: 'text' },
+            { name: 'manufacturer', label: 'Изготовитель', type: 'text' },
+            { name: 'ean', label: 'Штрихкод EAN-13', type: 'text' },
+            { name: 'sourceUrl', label: 'Источник информации', type: 'text', access: { read: staffFieldOnly } },
+            { name: 'photoNote', label: 'Примечание к фото', type: 'text' },
+            { name: 'sourceTitle', label: 'Исходное название', type: 'text', access: { read: staffFieldOnly }, admin: { readOnly: true } },
+          ],
+        },
+        {
           label: 'Фасовка и заказ',
           fields: [
             {

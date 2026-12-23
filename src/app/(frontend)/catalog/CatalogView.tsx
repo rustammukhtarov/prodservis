@@ -39,6 +39,12 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
   const inStock = one(searchParams.inStock) === '1'
   const countries = list(searchParams.country)
   const storages = list(searchParams.storage)
+  const attributes = {
+    portion: 'Фасовка', variety: 'Сорт', caliber: 'Калибр', packaging: 'Вид упаковки',
+    fatContent: 'Жирность', processing: 'Обработка', color: 'Цвет', itemSize: 'Размер',
+  }
+  const keys = Object.keys(attributes) as (keyof typeof attributes)[]
+  const applied = keys.filter(k => one(searchParams[k]))
   const units = list(searchParams.unit)
   const brand = one(searchParams.brand)
   const sort = one(searchParams.sort)
@@ -46,7 +52,7 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
 
   const base: Where[] = [{ isActive: { not_equals: false } }]
   if (current) base.push({ category: { in: subtreeIds(all, current.id) } })
-  if (q) base.push({ or: [{ title: { like: q } }, { sku: { like: q } }, { brand: { like: q } }] })
+  if (q) base.push({ or: [{ title: { like: q } }, { sku: { like: q } }, { brand: { like: q } }, { variety: { like: q } }, { caliber: { like: q } }, { ean: { equals: q } }] })
   if (inStock) base.push({ stock: { greater_than: 0 } })
 
 
@@ -56,6 +62,8 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
     sort: 'title',
     select: {
       title: true, sku: true, slug: true, stock: true, unit: true, images: true,
+      portion: true, variety: true, caliber: true, packaging: true, fatContent: true,
+      processing: true, color: true, itemSize: true,
       storage: true, country: true, brand: true, step: true, minQty: true, nextDelivery: true,
     },
     depth: 1,
@@ -69,7 +77,18 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
   const brands = [...new Set(docs.flatMap(p => p.brand ? [p.brand] : []))].sort((a, b) => a.localeCompare(b, 'ru'))
   const availableUnits = [...new Set(docs.map(p => p.unit))]
   const availableStorage = new Set<string>(docs.flatMap(p => p.storage ? [p.storage] : []))
+  const facets = keys.map(key => {
+    const values = new Set<string>()
+    for (const p of docs) {
+      const value = p[key]
+      if (value) values.add(value)
+    }
+    const currentValue = one(searchParams[key])
+    if (currentValue) values.add(currentValue)
+    return { key, values: [...values].sort((a,b) => a.localeCompare(b, 'ru', { numeric: true })), currentValue }
+  }).filter(f => f.values.length > 1 || f.currentValue)
   const filtered = docs.filter(p =>
+    applied.every(k => p[k] === one(searchParams[k])) &&
     (!countries.length || countries.includes(p.country ?? '')) &&
     (!storages.length || storages.includes(p.storage ?? '')) &&
     (!units.length || units.includes(p.unit)) && (!brand || p.brand === brand))
@@ -94,7 +113,7 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
   })
 
   const shown = cards.slice(0, page * PAGE)
-  const activeFilters = [inStock, countries.length, storages.length, units.length, brand, priceFrom || priceTo].filter(Boolean).length
+  const activeFilters = applied.length + [inStock, countries.length, storages.length, units.length, brand, priceFrom || priceTo].filter(Boolean).length
   const hasMine = cards.some((c) => c.price?.source === 'tender' || c.price?.source === 'individual')
 
   // Ссылки сохраняют текущие фильтры.
@@ -188,6 +207,14 @@ export async function CatalogView({ slug, searchParams }: { slug?: string; searc
                 )}
               </fieldset>
             )}
+            {facets.map(({key, values, currentValue}) => (
+              <label key={key} className="field">{attributes[key]}
+                <select name={key} defaultValue={currentValue}>
+                  <option value="">Все варианты</option>
+                  {values.map(v => <option key={v} value={v}>{v}</option>)}
+                </select>
+              </label>
+            ))}
             {(brands.length > 0 || brand) && (
               <label className="field">Бренд
                 <select name="brand" defaultValue={brand}>

@@ -173,6 +173,26 @@ export interface UserAuthOperations {
 export interface Product {
   id: number;
   title: string;
+  portion?: string | null;
+  packaging?: string | null;
+  pieces?: string | null;
+  packMark?: string | null;
+  variety?: string | null;
+  grade?: string | null;
+  caliber?: string | null;
+  itemSize?: string | null;
+  color?: string | null;
+  cut?: string | null;
+  processing?: string | null;
+  fatContent?: string | null;
+  flavor?: string | null;
+  sugarInfo?: string | null;
+  energy?: string | null;
+  manufacturer?: string | null;
+  ean?: string | null;
+  sourceUrl?: string | null;
+  photoNote?: string | null;
+  sourceTitle?: string | null;
   sku?: string | null;
   brand?: string | null;
   country?: string | null;
@@ -811,6 +831,26 @@ export interface PayloadMigration {
  */
 export interface ProductsSelect<T extends boolean = true> {
   title?: T;
+  portion?: T;
+  packaging?: T;
+  pieces?: T;
+  packMark?: T;
+  variety?: T;
+  grade?: T;
+  caliber?: T;
+  itemSize?: T;
+  color?: T;
+  cut?: T;
+  processing?: T;
+  fatContent?: T;
+  flavor?: T;
+  sugarInfo?: T;
+  energy?: T;
+  manufacturer?: T;
+  ean?: T;
+  sourceUrl?: T;
+  photoNote?: T;
+  sourceTitle?: T;
   sku?: T;
   brand?: T;
   country?: T;

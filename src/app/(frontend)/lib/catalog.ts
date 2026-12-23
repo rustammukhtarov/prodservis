@@ -1,3 +1,4 @@
+import photos from '@/lib/productPhotos.json'
 import art from '@/lib/catalogImages.json'
 import { cache } from 'react'
 
@@ -86,6 +87,7 @@ export interface CardProduct {
   country?: string | null
   storage?: string | null
   image: { url: string; alt: string } | null
+  details: string
   guest: boolean
   price: ResolvedPrice | null
 }
@@ -98,6 +100,8 @@ export function catalogImage(slug?: string | null) {
 const imageOf = (p: Product, size: 'card' | 'large' = 'card'): CardProduct['image'] => {
   const first = (p.images ?? [])[0]
   if (!first || typeof first !== 'object') {
+    const official = p.slug && (photos as Record<string, string>)[p.slug]
+    if (official) return { url: '/goods/' + official, alt: p.title }
     const url = catalogImage(p.slug)
     return url ? { url, alt: 'Иллюстрация категории' } : null
   }
@@ -135,6 +139,9 @@ export async function toCards(viewer: Viewer, products: Product[]): Promise<Card
     country: p.country,
     storage: p.storage,
     image: imageOf(p),
+    details: [p.portion, p.caliber && 'Калибр ' + p.caliber, p.variety, p.itemSize, p.fatContent, p.packaging, p.processing]
+      .filter((s): s is string => !!s && !p.title.toLowerCase().includes(s.toLowerCase()))
+      .slice(0, 3).join(' · '),
     guest: !viewer.customer,
     price: prices.get(p.id) ?? null,
   }))

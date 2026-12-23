@@ -75,7 +75,24 @@ export default async function ProductPage({ params }: Props) {
     ['Артикул', product.sku],
     ['Бренд', product.brand],
     ['Страна', product.country],
-    ['Единица', unit],
+    ['Единица заказа', unit],
+    ['Фасовка', product.portion],
+    ['Вид упаковки', product.packaging],
+    ['В упаковке', product.pieces],
+    ['Маркировка упаковки', product.packMark],
+    ['Сорт', product.variety],
+    ['Товарный сорт', product.grade],
+    ['Калибр', product.caliber],
+    ['Размер', product.itemSize],
+    ['Цвет', product.color],
+    ['Вид продукта', product.cut],
+    ['Обработка', product.processing],
+    ['Жирность', product.fatContent],
+    ['Вкус', product.flavor],
+    ['Сахар', product.sugarInfo],
+    ['Энергетическая ценность', product.energy],
+    ['Изготовитель', product.manufacturer],
+    ['Штрихкод EAN-13', product.ean],
     ['Вес единицы', product.weight ? `${product.weight} кг` : null],
     ['Вложение в короб', product.packQty],
     ['Хранение', product.storage ? STORAGE_LABEL[product.storage] : null],
@@ -107,7 +124,8 @@ export default async function ProductPage({ params }: Props) {
           ) : (
             <div className="gallery-main gallery-empty">Фото скоро</div>
           )}
-          {illustration && <p className="muted small">Иллюстрация категории. Внешний вид и упаковка могут отличаться.</p>}
+          {illustration && product.photoNote && <p className="muted small">{product.photoNote}</p>}
+          {illustration && illustration.url.startsWith('/catalog-art/') && <p className="muted small">Иллюстрация категории. Внешний вид и упаковка могут отличаться.</p>}
           {images.length > 1 && (
             <div className="gallery-thumbs">
               {images.slice(1, 5).map((im) => (

@@ -1616,3 +1616,15 @@ a.acc-stat:hover {
   .chips-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
   .chip-link { flex-shrink: 0; font-size: 14px; }
 }
+
+.card-img img[src^="/goods/"], img.gallery-main[src^="/goods/"] {
+  background: white;
+  object-fit: contain;
+  padding: 8px;
+  box-sizing: border-box;
+}
+.product-details { color: var(--green-dark); line-height: 1.45; overflow-wrap: anywhere; }
+.filters-form .field { min-width: 0; }
+.filters-form .field select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.specs dt, .specs dd { min-width: 0; }
+.buy h1 { overflow-wrap: anywhere; }
