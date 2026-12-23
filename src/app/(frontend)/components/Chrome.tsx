@@ -129,7 +129,6 @@ export function Footer({ viewer }: { viewer: Viewer }) {
         <div className="footer-col">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="footer-brand" src="/full_inverse.svg" alt="Продсервис" width={220} height={65} />
-          <span>Доставляем лучшее — каждый день!</span>
           {c?.phone && (
             <a className="footer-phone" href={telHref(c.phone)}>
               {c.phone}

@@ -392,8 +392,9 @@ img {
 }
 @media (max-width: 700px) {
   .logo img {
-    width: 44px;
+    width: auto;
     height: 44px;
+    aspect-ratio: 348 / 292;
   }
   .btn-catalog {
     padding: 0 14px;
